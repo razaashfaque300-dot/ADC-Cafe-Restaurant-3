@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f3e9d7;
+  --gold: #c9a24b;
+  --gold-light: #e6c979;
+  --brown: #2a1a10;
+  --brown-mid: #4a2f1c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  background-color: #1a1008;
+  color: #f3e9d7;
+}
+
+.font-display {
+  font-family: "Playfair Display", serif;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(45, 28, 16, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(201, 162, 75, 0.22);
+}
+
+.glass-light {
+  background: rgba(243, 233, 215, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 162, 75, 0.18);
+}
+
+.gold-text {
+  background: linear-gradient(120deg, #e6c979, #c9a24b, #f0d98a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1008;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#c9a24b, #4a2f1c);
+  border-radius: 8px;
+}
+
+/* Animations */
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-float-up {
+  animation: floatUp 0.6s ease-out both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in {
+  animation: scaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+  50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+}
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Utility component classes */
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  background: rgba(243, 233, 215, 0.06);
+  border: 1px solid rgba(201, 162, 75, 0.22);
+  padding: 0.7rem 0.9rem;
+  color: #f3e9d7;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input::placeholder {
+  color: rgba(243, 233, 215, 0.35);
+}
+.input:focus {
+  border-color: rgba(201, 162, 75, 0.7);
+}
+
+.btn-gold {
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #e6c979, #c9a24b);
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  color: #2a1a10;
+  box-shadow: 0 10px 25px -5px rgba(201, 162, 75, 0.35);
+  transition: transform 0.2s;
+}
+.btn-gold:hover {
+  transform: scale(1.02);
+}
+.btn-gold:active {
+  transform: scale(0.96);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.text-cream { color: #f3e9d7; }
+
+/* Custom font-weight helpers */
+.font-700 { font-weight: 700; }
+.font-800 { font-weight: 800; }
+.font-900 { font-weight: 900; }
